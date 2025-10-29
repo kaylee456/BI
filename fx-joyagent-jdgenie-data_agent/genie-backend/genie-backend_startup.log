@@ -1,0 +1,48 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.2)
+
+2025-10-17T10:49:39.006+08:00  INFO 13542 --- [genie-backend] [           main] com.jd.genie.GenieApplication            : Starting GenieApplication v0.0.1-SNAPSHOT using Java 17.0.10 with PID 13542 (/home/qingtingliu/BI/joyagent-jdgenie-data_agent/genie-backend/target/genie-backend/lib/genie-backend-0.0.1-SNAPSHOT.jar started by root in /home/qingtingliu/BI/joyagent-jdgenie-data_agent/genie-backend)
+2025-10-17T10:49:39.008+08:00  INFO 13542 --- [genie-backend] [           main] com.jd.genie.GenieApplication            : No active profile set, falling back to 1 default profile: "default"
+2025-10-17T10:49:40.205+08:00  INFO 13542 --- [genie-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-17T10:49:40.216+08:00  INFO 13542 --- [genie-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-17T10:49:40.217+08:00  INFO 13542 --- [genie-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.18]
+2025-10-17T10:49:40.302+08:00  INFO 13542 --- [genie-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-17T10:49:40.303+08:00  INFO 13542 --- [genie-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1250 ms
+2025-10-17T10:49:40.352+08:00  INFO 13542 --- [genie-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-17T10:49:40.569+08:00  INFO 13542 --- [genie-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-17T10:49:40.581+08:00  INFO 13542 --- [genie-backend] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:genie'
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.14 
+2025-10-17T10:49:42.347+08:00  INFO 13542 --- [genie-backend] [           main] m.e.s.MybatisPlusApplicationContextAware : Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5a755cc1
+2025-10-17T10:49:42.515+08:00  INFO 13542 --- [genie-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2025-10-17T10:49:42.527+08:00  INFO 13542 --- [genie-backend] [           main] com.jd.genie.GenieApplication            : Started GenieApplication in 3.926 seconds (process running for 4.214)
+2025-10-17T10:49:42.530+08:00  INFO 13542 --- [genie-backend] [           main] c.jd.genie.config.DataAgentInitRunner    : dataAgent config:DataAgentConfig(agentUrl=http://127.0.0.1:1601, modelList=[DataAgentModelConfig(name=超市销售明细数据, id=t_qtpbgamccmrctthlurauclckq, type=table, content=sales_data, remark=超市销售明细数据, businessPrompt=order_date为日维度数据，如果统计月份要使用FORMATDATETIME(`order_date`, 'yyyy-MM'), ignoreFields=, defaultRecallFields=, analyzeSuggestFields=, analyzeForbidFields=row_id, syncValueFields=customer_name,product_name, columnAliasMap={"order_date":"销售日期,下单日期"}), DataAgentModelConfig(name=商品采购信息, id=t_uegarulwipfivhutcvyawaoex, type=sql, content=select  `order_date` as `采购日期`,product_id as `商品ID`,product_name as `商品名称`,category as `商品类型`,sub_category as `商品子类型` , quantity as `采购量` , sales as `采购总价格` from sales_data, remark=包含商品采购日期，商品类型，商品子类型，采购数量量以及采购总价格等信息, businessPrompt=采购日期为日维度数据，如果统计月份要使用FORMATDATETIME(`采购日期`, 'yyyy-MM'), ignoreFields=, defaultRecallFields=, analyzeSuggestFields=, analyzeForbidFields=, syncValueFields=商品名称, columnAliasMap=)], qdrantConfig=QdrantConfig(enable=false, host=127.0.0.1, port=443, apiKey=key, embeddingUrl=http://xxxx.local), dbConfig=DbConfig(type=h2, host=, port=0, schema=genie, username=sa, password=, key=genie-datasource), esConfig=EsConfig(enable=false, host=127.0.0.1:40000, user=user, password=pwd))
+2025-10-17T10:49:42.551+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.c.JdbcConnectionPools          : JdbcConnectionPools 初始化完成
+2025-10-17T10:49:42.552+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.c.JdbcConnectionPools          : 连接池需要刷新或创建，poolId: genie-datasource
+2025-10-17T10:49:42.559+08:00  INFO 13542 --- [genie-backend] [           main] com.zaxxer.hikari.HikariDataSource       : dataAgent-connection-pool-genie-datasource - Starting...
+2025-10-17T10:49:42.573+08:00  INFO 13542 --- [genie-backend] [           main] com.zaxxer.hikari.HikariDataSource       : dataAgent-connection-pool-genie-datasource - Start completed.
+2025-10-17T10:49:42.573+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.c.JdbcConnectionPools          : 数据源刷新完成 poolId genie-datasource
+2025-10-17T10:49:42.574+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.connection.ConnectionWrapper   : 获取数据库链接成功 poolId:genie-datasource
+2025-10-17T10:49:42.589+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.c.JdbcConnectionPools          : 从缓存获取连接池 poolId genie-datasource
+2025-10-17T10:49:42.589+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.provider.jdbc.JdbcDataProvider   : jdbc执行sql:SELECT * FROM sales_data LIMIT 10000
+2025-10-17T10:49:42.589+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.connection.ConnectionWrapper   : 获取数据库链接成功 poolId:genie-datasource
+2025-10-17T10:49:42.757+08:00  INFO 13542 --- [genie-backend] [           main] c.jd.genie.service.ChatModelInfoService  : model info save success:t_qtpbgamccmrctthlurauclckq
+2025-10-17T10:49:42.763+08:00  WARN 13542 --- [genie-backend] [           main] c.j.g.service.ChatModelSchemaService     : SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@35d2312f] Transaction not enabled
+2025-10-17T10:49:42.785+08:00  INFO 13542 --- [genie-backend] [           main] c.jd.genie.service.ChatModelInfoService  : model schema save success t_qtpbgamccmrctthlurauclckq,size:20
+2025-10-17T10:49:42.785+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.c.JdbcConnectionPools          : 从缓存获取连接池 poolId genie-datasource
+2025-10-17T10:49:42.786+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.p.jdbc.JdbcDataMetaProvider      : jdbc meta 执行sql:select  `order_date` as `采购日期`,product_id as `商品ID`,product_name as `商品名称`,category as `商品类型`,sub_category as `商品子类型` , quantity as `采购量` , sales as `采购总价格` from sales_data
+2025-10-17T10:49:42.786+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.connection.ConnectionWrapper   : 获取数据库链接成功 poolId:genie-datasource
+2025-10-17T10:49:42.787+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.c.JdbcConnectionPools          : 从缓存获取连接池 poolId genie-datasource
+2025-10-17T10:49:42.787+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.provider.jdbc.JdbcDataProvider   : jdbc执行sql:select  `order_date` as `采购日期`,product_id as `商品ID`,product_name as `商品名称`,category as `商品类型`,sub_category as `商品子类型` , quantity as `采购量` , sales as `采购总价格` from sales_data LIMIT 10000
+2025-10-17T10:49:42.788+08:00  INFO 13542 --- [genie-backend] [           main] c.j.g.d.j.connection.ConnectionWrapper   : 获取数据库链接成功 poolId:genie-datasource
+2025-10-17T10:49:42.828+08:00  INFO 13542 --- [genie-backend] [           main] c.jd.genie.service.ChatModelInfoService  : model info save success:t_uegarulwipfivhutcvyawaoex
+2025-10-17T10:49:42.829+08:00  WARN 13542 --- [genie-backend] [           main] c.j.g.service.ChatModelSchemaService     : SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69ed96e1] Transaction not enabled
+2025-10-17T10:49:42.833+08:00  INFO 13542 --- [genie-backend] [           main] c.jd.genie.service.ChatModelInfoService  : model schema save success t_uegarulwipfivhutcvyawaoex,size:7

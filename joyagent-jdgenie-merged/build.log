@@ -1,0 +1,175 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 9.61kB done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/maven:3.8-openjdk-17-slim
+#3 DONE 2.5s
+
+#4 [internal] load metadata for docker.io/library/node:20-slim
+#4 ...
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#2 DONE 3.0s
+
+#4 [internal] load metadata for docker.io/library/node:20-slim
+#4 DONE 3.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.2s
+
+#6 [python-base 1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:4ea6e306c0e9dc7a91aacd5d5fe8036676201b72130f0c0f5dfb81570b08c0ed
+#6 DONE 0.0s
+
+#7 [backend-builder 1/7] FROM docker.io/library/maven:3.8-openjdk-17-slim@sha256:502e781d39f0b40fbd02eb23f5b7663618b76ba52034da218c64e92f6c5647be
+#7 DONE 0.0s
+
+#8 [frontend-builder 1/9] FROM docker.io/library/node:20-slim@sha256:f679d7699517426eb148a5698c717477fd3f8a48f6c1eaf771e390a9bb8268c8
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 36.32kB 0.0s done
+#9 DONE 0.1s
+
+#10 [stage-3 11/27] COPY genie-backend/start.sh /app/backend/
+#10 CACHED
+
+#11 [frontend-builder 2/9] WORKDIR /app
+#11 CACHED
+
+#12 [stage-3  5/27] RUN echo "检查 node 文件：$(ls -l /usr/local/nodejs/bin/node)" &&     echo "检查 npm 脚本目录：$(ls -l /usr/local/nodejs/bin/node_modules/npm/bin)" &&     chmod +x /usr/local/nodejs/bin/node &&     chmod +x /usr/local/nodejs/bin/node_modules/npm/bin/* &&     node -v &&     npm -v &&     npm install -g pnpm
+#12 CACHED
+
+#13 [frontend-builder 4/9] COPY ui/package.json ./
+#13 CACHED
+
+#14 [python-base 4/5] RUN apt-get clean &&     apt-get update -y &&     apt-get install -y --no-install-recommends --fix-broken     build-essential     netcat-openbsd     procps     curl &&     rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [frontend-builder 8/9] RUN pnpm build
+#15 CACHED
+
+#16 [stage-3  2/27] RUN rm -f /etc/apt/sources.list.d/* &&     echo 'deb https://mirrors.aliyun.com/debian/ bookworm main contrib non-free non-free-firmware' > /etc/apt/sources.list &&     echo 'deb https://mirrors.aliyun.com/debian-security/ bookworm-security main contrib non-free non-free-firmware' >> /etc/apt/sources.list &&     echo 'deb https://mirrors.aliyun.com/debian/ bookworm-updates main contrib non-free non-free-firmware' >> /etc/apt/sources.list
+#16 CACHED
+
+#17 [frontend-builder 5/9] RUN npm config set registry https://registry.npmmirror.com
+#17 CACHED
+
+#18 [python-base 5/5] RUN pip install uv -i https://pypi.tuna.tsinghua.edu.cn/simple
+#18 CACHED
+
+#19 [stage-3 25/27] WORKDIR /app
+#19 CACHED
+
+#20 [stage-3 19/27] RUN chmod +x start.sh &&     uv venv .venv &&     . .venv/bin/activate &&     export UV_DEFAULT_INDEX="https://pypi.tuna.tsinghua.edu.cn/simple" && uv sync
+#20 CACHED
+
+#21 [stage-3 17/27] COPY genie-client/app ./app
+#21 CACHED
+
+#22 [backend-builder 5/7] COPY genie-backend/build.sh genie-backend/start.sh ./
+#22 CACHED
+
+#23 [stage-3  4/27] COPY --from=frontend-builder /tmp/node/usr/local/nodejs/bin /usr/local/nodejs/bin/
+#23 CACHED
+
+#24 [stage-3 26/27] COPY start_genie.sh .
+#24 CACHED
+
+#25 [stage-3 20/27] WORKDIR /app/tool
+#25 CACHED
+
+#26 [stage-3 18/27] COPY genie-client/main.py genie-client/server.py genie-client/start.sh ./
+#26 CACHED
+
+#27 [frontend-builder 3/9] RUN npm install -g pnpm
+#27 CACHED
+
+#28 [stage-3 24/27] RUN chmod +x start.sh &&     uv venv .venv &&     . .venv/bin/activate &&     export UV_DEFAULT_INDEX="https://pypi.tuna.tsinghua.edu.cn/simple" && uv sync &&     mkdir -p /data/genie-tool &&     cp .env_template .env &&     python -m genie_tool.db.db_engine
+#28 CACHED
+
+#29 [stage-3 13/27] COPY --from=python-base /usr/local/lib/python3.11 /usr/local/lib/python3.11
+#29 CACHED
+
+#30 [python-base 3/5] RUN rm -f /etc/apt/sources.list.d/* &&     echo 'deb https://mirrors.aliyun.com/debian/ bookworm main contrib non-free non-free-firmware' > /etc/apt/sources.list &&     echo 'deb https://mirrors.aliyun.com/debian-security/ bookworm-security main contrib non-free non-free-firmware' >> /etc/apt/sources.list &&     echo 'deb https://mirrors.aliyun.com/debian/ bookworm-updates main contrib non-free non-free-firmware' >> /etc/apt/sources.list
+#30 CACHED
+
+#31 [stage-3 16/27] COPY genie-client/pyproject.toml genie-client/uv.lock ./
+#31 CACHED
+
+#32 [frontend-builder 6/9] RUN npm cache clean --force && pnpm cache clean && pnpm install
+#32 CACHED
+
+#33 [stage-3  7/27] COPY --from=frontend-builder /app/dist /app/ui/dist
+#33 CACHED
+
+#34 [backend-builder 2/7] WORKDIR /app
+#34 CACHED
+
+#35 [frontend-builder 7/9] COPY ui/ .
+#35 CACHED
+
+#36 [frontend-builder 9/9] RUN echo "前端 node 路径: $(which node)" &&     echo "前端 node_modules 路径: $(npm root -g)" &&     mkdir -p /tmp/node/usr/local/nodejs/bin &&     cp $(which node) /tmp/node/usr/local/nodejs/bin/ &&     cp -r $(npm root -g) /tmp/node/usr/local/nodejs/bin/node_modules/
+#36 CACHED
+
+#37 [stage-3  3/27] RUN apt-get clean &&     apt-get update -y &&     apt-get install -y --no-install-recommends --fix-broken     openjdk-17-jre-headless     netcat-openbsd     procps     curl     libstdc++6     libgcc1 &&     rm -rf /var/lib/apt/lists/*
+#37 CACHED
+
+#38 [stage-3  6/27] WORKDIR /app
+#38 CACHED
+
+#39 [backend-builder 6/7] RUN chmod +x build.sh start.sh
+#39 CACHED
+
+#40 [stage-3 21/27] COPY genie-tool/pyproject.toml genie-tool/uv.lock ./
+#40 CACHED
+
+#41 [stage-3 22/27] COPY genie-tool/genie_tool ./genie_tool
+#41 CACHED
+
+#42 [backend-builder 7/7] RUN ./build.sh
+#42 CACHED
+
+#43 [stage-3 10/27] COPY --from=backend-builder /app/target /app/backend/target
+#43 CACHED
+
+#44 [stage-3 15/27] WORKDIR /app/client
+#44 CACHED
+
+#45 [stage-3  9/27] COPY --from=frontend-builder /app/node_modules /app/ui/node_modules
+#45 CACHED
+
+#46 [stage-3 12/27] RUN chmod +x /app/backend/start.sh
+#46 CACHED
+
+#47 [python-base 2/5] WORKDIR /app
+#47 CACHED
+
+#48 [backend-builder 4/7] COPY genie-backend/src ./src
+#48 CACHED
+
+#49 [backend-builder 3/7] COPY genie-backend/pom.xml .
+#49 CACHED
+
+#50 [stage-3 14/27] COPY --from=python-base /usr/local/bin/uv /usr/local/bin/uv
+#50 CACHED
+
+#51 [stage-3 23/27] COPY genie-tool/server.py genie-tool/start.sh genie-tool/.env_template ./
+#51 CACHED
+
+#52 [stage-3  8/27] COPY --from=frontend-builder /app/package.json /app/ui/package.json
+#52 CACHED
+
+#53 [stage-3 27/27] RUN chmod +x start_genie.sh
+#53 CACHED
+
+#54 exporting to image
+#54 exporting layers done
+#54 writing image sha256:c191f4d98e4780b7c7d611983e9cd9d9c786d98e2d53d5399ad3dfcad645db38 done
+#54 naming to docker.io/library/genie-merge:latest 0.0s done
+#54 DONE 0.1s
